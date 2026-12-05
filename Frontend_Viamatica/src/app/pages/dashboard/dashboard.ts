@@ -1,14 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import {
-  DashboardEstadisticas,
-  DashboardService,
-} from '../../services/dashboard';
-
+import { DashboardEstadisticas, DashboardService } from '../../services/dashboard';
+import { MenuPrincipal } from '../../shared/menu-principal/menu-principal';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [],
+  imports: [MenuPrincipal],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

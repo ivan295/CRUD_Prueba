@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
+import { MenuPrincipal } from '../../shared/menu-principal/menu-principal';
 
 interface UsuarioSesion {
   id: number;
@@ -14,7 +15,7 @@ interface UsuarioSesion {
 @Component({
   selector: 'app-bienvenida',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink,MenuPrincipal],
   templateUrl: './bienvenida.html',
   styleUrl: './bienvenida.css',
 })

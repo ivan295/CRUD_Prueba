@@ -18,6 +18,11 @@ export class Login {
 
   mensaje = signal('');
   cargando = signal(false);
+  mostrarPassword = signal(false);
+
+  alternarPassword(): void {
+    this.mostrarPassword.update((visible) => !visible);
+  }
 
   formulario = this.formBuilder.nonNullable.group({
     identificador: ['', Validators.required],

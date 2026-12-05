@@ -49,6 +49,7 @@ class StoreUserRequest extends FormRequest
                 'regex:/[A-Z]/',
                 'regex:/[^A-Za-z0-9\s]/',
             ],
+            'rol_name' => ['required', 'string', 'exists:rol,rol_name'],
         ];
     }
 }

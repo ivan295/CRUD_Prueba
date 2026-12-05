@@ -1,22 +1,36 @@
+<app-menu-principal />
 <main class="usuarios-page">
   <section class="usuarios-card">
     <header class="page-header">
       <div>
-        <p class="eyebrow">VIAMÁTICA</p>
-        <h1>Mantenimiento de usuarios</h1>
+        <p class="eyebrow">VIAMATICA</p>
       </div>
-
-      <button type="button" (click)="cargarUsuarios()" [disabled]="cargando">
-        Actualizar lista
+      <a class="action-button" routerLink="/usuarios/nuevo">Crear usuario</a>
+      <!-- <a class="action-button" routerLink="/usuarios/importar">Carga masiva</a> -->
+      <button type="button" (click)="cargarUsuarios()" [disabled]="cargando()">
+        {{ cargando() ? 'Actualizando...' : 'Actualizar lista' }}
       </button>
     </header>
 
-    @if (cargando) {
+    <label class="search-label" for="busqueda">
+      Buscar persona
+    </label>
+    <input
+      id="busqueda"
+      class="search-input"
+      type="search"
+      placeholder="Identificación, nombre, usuario, correo o estado"
+      (input)="filtrar($event)"
+    />
+    @if (mensaje()) {
+      <p class="success" role="status">{{ mensaje() }}</p>
+    }
+    @if (cargando()) {
       <p>Cargando usuarios...</p>
-    } @else if (error) {
-      <p class="error" role="alert">{{ error }}</p>
-    } @else if (usuarios.length === 0) {
-      <p>No hay usuarios registrados.</p>
+    } @else if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    } @else if (usuariosFiltrados().length === 0) {
+      <p>No se encontraron usuarios.</p>
     } @else {
       <div class="table-container">
         <table>
@@ -26,11 +40,14 @@
               <th>Persona</th>
               <th>Usuario</th>
               <th>Correo</th>
+              <th>Tip de Usuario</th>
               <th>Estado</th>
+              <th>Acciones</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
-            @for (usuario of usuarios; track usuario.id) {
+            @for (usuario of usuariosFiltrados(); track usuario.id) {
               <tr>
                 <td>{{ usuario.persona.identificacion }}</td>
                 <td>
@@ -38,7 +55,15 @@
                 </td>
                 <td>{{ usuario.username }}</td>
                 <td>{{ usuario.email }}</td>
+                <th>{{ usuario.roles?.join(', ') || 'Sin rol' }}</th>
                 <td>{{ usuario.status }}</td>
+                <td><a [routerLink]="['/usuarios', usuario.id, 'editar']">Editar</a></td>
+                <td>@if (!usuario.roles?.includes('Administrador')) {
+                      <button type="button" (click)="cambiarEstado(usuario)" [disabled]="idActualizandoEstado() === usuario.id">
+                        {{ idActualizandoEstado() === usuario.id ? 'Actualizando...' : usuario.status === 'blocked' ? 'Activar' : 'Bloquear'}}
+                      </button>
+                    }
+                </td>
               </tr>
             }
           </tbody>

@@ -1,0 +1,78 @@
+<app-menu-principal />
+<main class="form-page">
+  <section class="form-card">
+    <a class="back-link" routerLink="/usuarios">Volver a usuarios</a>
+    <h1>Editar usuario</h1>
+
+    @if (cargando()) {
+      <p>Cargando datos...</p>
+    } @else {
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      @if (mensaje()) {
+        <p class="success" role="status">{{ mensaje() }}</p>
+      }
+
+      <form [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+        <div class="form-grid">
+          <label>
+            Nombres
+            <input type="text" formControlName="nombres" />
+            @if (formulario.controls.nombres.touched && formulario.controls.nombres.invalid) {
+              <small>Ingresa los nombres (máximo 80 caracteres).</small>
+            }
+          </label>
+
+          <label>
+            Apellidos
+            <input type="text" formControlName="apellidos" />
+            @if (formulario.controls.apellidos.touched && formulario.controls.apellidos.invalid) {
+              <small>Ingresa los apellidos (máximo 80 caracteres).</small>
+            }
+          </label>
+
+          <label>
+            Identificación
+            <input
+              type="text"
+              inputmode="numeric"
+              maxlength="10"
+              formControlName="identificacion"
+            />
+            @if (formulario.controls.identificacion.touched && formulario.controls.identificacion.invalid) {
+              <small>Debe tener 10 dígitos y no repetir cuatro veces seguidas el mismo número.</small>
+            }
+          </label>
+
+          <label>
+            Fecha de nacimiento
+            <input type="date" formControlName="fecha_nacimiento" />
+          </label>
+
+          <label>
+            Nombre de usuario
+            <input type="text" formControlName="username" />
+            @if (formulario.controls.username.touched && formulario.controls.username.invalid) {
+              <small>Usa 8–20 caracteres, solo letras y números, con mayúscula y número.</small>
+            }
+          </label>
+
+          <label>
+            Nueva contraseña (opcional)
+            <input type="password" formControlName="password" autocomplete="new-password" />
+            <small>Déjala vacía si no deseas cambiarla. Si la cambias: mínimo 8 caracteres, una mayúscula y un signo, sin espacios.</small>
+            @if (formulario.controls.password.touched && formulario.controls.password.invalid) {
+              <small>La contraseña no cumple las reglas.</small>
+            }
+          </label>
+        </div>
+
+        <button type="submit" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : 'Guardar cambios' }}
+        </button>
+      </form>
+    }
+  </section>
+</main>

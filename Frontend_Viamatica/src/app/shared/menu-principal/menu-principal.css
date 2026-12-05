@@ -1,0 +1,68 @@
+:host {
+  display: block;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5eaf1;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.brand {
+  color: #1769aa;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.nav-links a {
+  color: #475467;
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  color: #1769aa;
+  font-weight: 700;
+}
+
+button {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #1769aa;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.error {
+  color: #b42318;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .main-nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,23 @@
+<nav class="main-nav" aria-label="Menú principal">
+  <a class="brand" routerLink="/bienvenida">VIAMATICA</a>
+
+  <div class="nav-links">
+    @for (enlace of enlaces(); track enlace.permiso) {
+      <a
+        [routerLink]="enlace.ruta"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        {{ enlace.etiqueta }}
+      </a>
+    }
+  </div>
+
+  <button type="button" (click)="cerrarSesion()" [disabled]="cargando()">
+    {{ cargando() ? 'Cerrando...' : 'Cerrar sesión' }}
+  </button>
+
+  @if (error()) {
+    <span class="error" role="alert">{{ error() }}</span>
+  }
+</nav>

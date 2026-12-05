@@ -1,0 +1,48 @@
+<app-menu-principal />
+<main class="import-page">
+  <section class="import-card">
+    <a class="back-link" routerLink="/usuarios">Volver a usuarios</a>
+    <h1>Carga masiva de usuarios</h1>
+    <p>Selecciona un archivo de Excel (.xlsx) o CSV (.csv).</p>
+
+    <label for="archivo">Archivo</label>
+    <input
+      id="archivo"
+      type="file"
+      accept=".xlsx,.csv"
+      (change)="seleccionarArchivo($event)"
+    />
+
+    @if (archivo(); as seleccionado) {
+      <p>Seleccionado: <strong>{{ seleccionado.name }}</strong></p>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    @if (resultado(); as datos) {
+      <div class="success" role="status">
+        <p>{{ datos.message }}</p>
+        <p>Usuarios creados: {{ datos.creados }}</p>
+
+        @if (datos.errores.length > 0) {
+          <h2>Filas con errores</h2>
+          <ul>
+            @for (item of datos.errores; track item.fila) {
+              <li>Fila {{ item.fila }}: {{ item.mensaje }}</li>
+            }
+          </ul>
+        }
+      </div>
+    }
+
+    <button
+      type="button"
+      (click)="importar()"
+      [disabled]="cargando() || !archivo()"
+    >
+      {{ cargando() ? 'Procesando...' : 'Importar usuarios' }}
+    </button>
+  </section>
+</main>

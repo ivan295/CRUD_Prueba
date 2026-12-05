@@ -30,6 +30,7 @@ class UserController extends Controller {
 
     private function formatoUsuario(User $user): array {
         return [
+            'roles' => $user->roles()->pluck('rol_name')->values(),
             'id' => $user->id,
             'username' => $user->username,
             'email' => $user->email,
@@ -44,6 +45,15 @@ class UserController extends Controller {
     }
 
     public function store(StoreUserRequest $request): JsonResponse {
+
+        $actor = auth('api')->user();
+        $esAdmin = $actor->roles()
+            ->where('rol_name', 'Administrador')
+            ->exists();
+
+        if (! $esAdmin) {
+            return response()->json(['message' => 'Solo un administrador puede crear usuarios.'], 403);
+        }
 
         $data = $request->validated();
         [$persona, $user] = DB::transaction(function () use ($data) {
@@ -62,8 +72,9 @@ class UserController extends Controller {
             ]);
             $user->persona()->associate($persona);
             $user->save();
-            $rolUsuario = Rol::where('rol_name', 'Usuario')->firstOrFail();
-            $user->roles()->attach($rolUsuario->id);
+
+            $rol = Rol::where('rol_name', $data['rol_name'])->firstOrFail();
+            $user->roles()->attach($rol->id);
             return [$persona, $user];
         });
 
@@ -129,6 +140,24 @@ class UserController extends Controller {
     }
 
     public function update(UpdateUserRequest $request, User $user): JsonResponse {
+
+        $actual = auth('api')->user();
+
+        $actualEsAdmin = $actual->roles()
+            ->where('rol_name', 'Administrador')
+            ->exists();
+
+        $objetivoEsAdmin = $user->roles()
+            ->where('rol_name', 'Administrador')
+            ->exists();
+
+        if (! $actualEsAdmin && $actual->id !== $user->id) {
+            return response()->json(['message' => 'Solo puedes actualizar tus propios datos.'], 403);
+        }
+
+        if ($actualEsAdmin && $actual->id !== $user->id && $objetivoEsAdmin) {
+            return response()->json(['message' => 'No puedes actualizar a otro administrador.'], 403);
+        }
         
         $data = $request->validated();
         DB::transaction(function () use ($data, $user) {
@@ -176,6 +205,48 @@ class UserController extends Controller {
         return response()->json([
             'message' => 'Usuario eliminado correctamente.',
         ]);
+    }
+
+    public function actualizarEstado(Request $request, User $user): JsonResponse {
+        $actor = auth('api')->user();
+        $actorEsAdmin = $actor->roles()
+            ->where('rol_name', 'Administrador')
+            ->exists();
+
+        if (! $actorEsAdmin) {
+            return response()->json(['message' => 'No tienes permiso para cambiar estados.'], 403);
+        }
+
+        if ((int) $actor->id === (int) $user->id) {
+            return response()->json(['message' => 'No puedes cambiar tu propio estado desde esta opción.'], 403);
+        }
+
+        $usuarioObjetivoEsAdmin = $user->roles()
+            ->where('rol_name', 'Administrador')
+            ->exists();
+
+        if ($usuarioObjetivoEsAdmin) {
+            return response()->json(['message' => 'No puedes cambiar el estado de otro administrador.'], 403);
+        }
+
+        $datos = $request->validate(['status' => ['required', 'in:active,blocked']]);
+
+        DB::transaction(function () use ($user, $datos) {
+            $user->status = $datos['status'];
+
+            if ($datos['status'] === 'active') {
+                $user->failed_login_attempts = 0;
+            } else {
+                $user->session_active = false;
+                $user->loginSessions()
+                    ->whereNull('fecha_cierre')
+                    ->update(['fecha_cierre' => now()]);
+            }
+
+            $user->save();
+        });
+
+        return response()->json(['message' => 'Estado actualizado correctamente.','status' => $user->status]);
     }
 
 }

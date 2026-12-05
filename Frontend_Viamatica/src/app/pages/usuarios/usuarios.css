@@ -86,3 +86,40 @@ th {
 .error {
   color: #b42318;
 }
+
+.search-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.search-input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 22px;
+  padding: 12px 14px;
+  border: 1px solid #cfd7e3;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #1769aa;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  background: #12588f;
+}

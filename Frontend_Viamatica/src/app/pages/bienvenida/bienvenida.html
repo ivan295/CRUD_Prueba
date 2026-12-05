@@ -1,19 +1,20 @@
+<app-menu-principal />
 <main class="welcome-page">
     <section class="welcome-card">
         <header class="welcome-header">
             <div>
-                <p class="eyebrow">VIAMÁTICA</p>
+                <p class="eyebrow">VIAMATICA</p>
             </div>
-            @if (usuario?.opciones?.includes('gestionar_usuarios')) {
+            <!-- @if (usuario?.opciones?.includes('gestionar_usuarios')) {
                 <a routerLink="/usuarios">Mantenimiento de usuarios</a>
-            }
-            @if (usuario?.opciones?.includes('ver_dashboard')) {
+            } -->
+            <!-- @if (usuario?.opciones?.includes('ver_dashboard')) {
                 <a routerLink="/dashboard">Dashboard</a>
-            }
+            } -->
 
-            <button class="logout-button" type="button" (click)="cerrarSesion()" [disabled]="cargando">
+            <!-- <button class="logout-button" type="button" (click)="cerrarSesion()" [disabled]="cargando">
                 {{ cargando ? 'Cerrando...' : 'Cerrar sesión' }}
-            </button>
+            </button> -->
         </header>
 
         @if (usuario) {
