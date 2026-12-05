@@ -1,0 +1,52 @@
+<main class="dashboard-page">
+  <section class="dashboard-card">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">VIAMÁTICA</p>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Indicadores de usuarios y accesos</p>
+      </div>
+
+      <button
+        type="button"
+        (click)="cargarEstadisticas()"
+        [disabled]="cargando()"
+      >
+        {{ cargando() ? 'Actualizando...' : 'Actualizar' }}
+      </button>
+    </header>
+
+    @if (cargando()) {
+      <p>Cargando indicadores...</p>
+    } @else if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    } @else if (estadisticas(); as datos) {
+      <div class="indicators">
+        <article class="indicator">
+          <h2>Total de usuarios</h2>
+          <p>{{ datos.total_usuarios }}</p>
+        </article>
+
+        <article class="indicator">
+          <h2>Sesiones activas</h2>
+          <p>{{ datos.sesiones_activas }}</p>
+        </article>
+
+        <article class="indicator">
+          <h2>Sesiones inactivas</h2>
+          <p>{{ datos.sesiones_inactivas }}</p>
+        </article>
+
+        <article class="indicator">
+          <h2>Usuarios bloqueados</h2>
+          <p>{{ datos.usuarios_bloqueados }}</p>
+        </article>
+
+        <article class="indicator">
+          <h2>Intentos fallidos actuales</h2>
+          <p>{{ datos.intentos_fallidos_actuales }}</p>
+        </article>
+      </div>
+    }
+  </section>
+</main>

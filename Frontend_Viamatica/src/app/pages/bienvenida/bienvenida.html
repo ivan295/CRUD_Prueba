@@ -1,0 +1,45 @@
+<main class="welcome-page">
+    <section class="welcome-card">
+        <header class="welcome-header">
+            <div>
+                <p class="eyebrow">VIAMÁTICA</p>
+            </div>
+            @if (usuario?.opciones?.includes('gestionar_usuarios')) {
+                <a routerLink="/usuarios">Mantenimiento de usuarios</a>
+            }
+            @if (usuario?.opciones?.includes('ver_dashboard')) {
+                <a routerLink="/dashboard">Dashboard</a>
+            }
+
+            <button class="logout-button" type="button" (click)="cerrarSesion()" [disabled]="cargando">
+                {{ cargando ? 'Cerrando...' : 'Cerrar sesión' }}
+            </button>
+        </header>
+
+        @if (usuario) {
+            <section class="user-info" aria-label="Datos del usuario">
+                <h2>Tu cuenta</h2>
+                <dl>
+                    <div>
+                        <dt>Nombre de usuario</dt>
+                        <dd>{{ usuario.username }}</dd>
+                    </div>
+                    <div>
+                        <dt>Correo</dt>
+                        <dd>{{ usuario.email }}</dd>
+                    </div>
+                    <div>
+                        <dt>Estado</dt>
+                        <dd>{{ usuario.status }}</dd>
+                    </div>
+                </dl>
+            </section>
+        } @else {
+            <p>No se encontraron los datos del usuario en esta sesión.</p>
+        }
+
+        @if (mensaje) {
+            <p class="message" role="alert">{{ mensaje }}</p>
+        }
+    </section>
+</main>

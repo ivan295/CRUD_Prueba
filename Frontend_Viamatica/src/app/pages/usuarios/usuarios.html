@@ -1,0 +1,49 @@
+<main class="usuarios-page">
+  <section class="usuarios-card">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">VIAMÁTICA</p>
+        <h1>Mantenimiento de usuarios</h1>
+      </div>
+
+      <button type="button" (click)="cargarUsuarios()" [disabled]="cargando">
+        Actualizar lista
+      </button>
+    </header>
+
+    @if (cargando) {
+      <p>Cargando usuarios...</p>
+    } @else if (error) {
+      <p class="error" role="alert">{{ error }}</p>
+    } @else if (usuarios.length === 0) {
+      <p>No hay usuarios registrados.</p>
+    } @else {
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Identificación</th>
+              <th>Persona</th>
+              <th>Usuario</th>
+              <th>Correo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (usuario of usuarios; track usuario.id) {
+              <tr>
+                <td>{{ usuario.persona.identificacion }}</td>
+                <td>
+                  {{ usuario.persona.nombres }} {{ usuario.persona.apellidos }}
+                </td>
+                <td>{{ usuario.username }}</td>
+                <td>{{ usuario.email }}</td>
+                <td>{{ usuario.status }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>
